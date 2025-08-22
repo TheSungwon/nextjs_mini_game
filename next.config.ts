@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  allowedDevOrigins: [],
+
+  experimental: {},
+
+  reactStrictMode: true,
 };
 
 export default nextConfig;

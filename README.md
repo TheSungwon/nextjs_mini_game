@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Timing Challenge
 
-## Getting Started
+## 🚀 프로젝트 소개
 
-First, run the development server:
+`Timing Challenge`는 Next.js 15와 React 19를 활용하여 개발된 2D 물리 시뮬레이션 게임입니다. 플레이어는 Canvas 위에 무작위로 생성되는 다양한 장애물들을 통과하며 가장 먼저 결승선에 도달해야 합니다. 단순한 타이밍 게임을 넘어, 현실적인 물리 법칙과 역동적인 상호작용을 구현하여 사용자에게 몰입감 있는 경험을 제공하는 데 중점을 두었습니다.
+
+## ✨ 주요 기능
+
+### 1. 🎯 정교한 2D 물리 엔진 구현
+
+- **중력 및 마찰**: 모든 공에 일관된 중력과 마찰을 적용하여 실제와 같은 움직임을 구현했습니다.
+- **공-공 충돌**: 공들 간의 충돌 시, 완전 탄성 충돌 로직을 적용하여 운동량과 에너지가 보존되도록 처리했습니다.
+- **공-장애물 충돌**: 기울어진 막대, 회전하는 막대, 탄성 있는 막대 등 다양한 종류의 장애물과의 충돌을 정교하게 처리합니다. 특히 회전하는 장애물은 충돌 시 공에 회전 운동량을 전달하여 예측 불가능하고 역동적인 플레이를 유도합니다.
+
+### 2. 🎲 동적인 게임 환경
+
+- **랜덤 장애물 생성**: 매 게임 시작 시, 기울기, 회전 속도, 탄성 계수가 무작위로 설정된 다양한 형태의 장애물이 자동으로 배치됩니다. 이를 통해 매번 새로운 플레이 경험을 제공합니다.
+- **멀티 플레이어 지원**: 여러 명의 플레이어가 동시에 참여하여 경쟁할 수 있도록 설계되었습니다. (현재는 이름 기반의 시뮬레이션)
+- **실시간 순위 시스템**: 게임이 종료되면 각 플레이어의 도착 순서를 기반으로 실시간 순위를 표시합니다.
+
+## 🛠️ 기술 스택
+
+- **프론트엔드**: `Next.js 15 (App Router)`, `React 19`, `TypeScript`
+- **상태 관리**: `React Hooks (useState, useEffect, useRef)`
+- **스타일링**: `Tailwind CSS`
+- **UI 컴포넌트**: `Radix UI (@radix-ui/react-progress, @radix-ui/react-slot)`
+- **그래픽**: `HTML5 Canvas API`
+- **유틸리티**: `clsx`, `tailwind-merge`, `lucide-react`
+
+## ⚙️ 설치 및 실행 방법
+
+### 1. 프로젝트 클론
+
+```bash
+git clone [프로젝트_레포지토리_주소]
+cd timing-challenge
+```
+
+### 2. 의존성 설치
+
+```bash
+npm install
+# 또는
+yarn install
+# 또는
+pnpm install
+# 또는
+bun install
+```
+
+### 3. 개발 서버 실행
 
 ```bash
 npm run dev
-# or
+# 또는
 yarn dev
-# or
+# 또는
 pnpm dev
-# or
+# 또는
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+개발 서버가 실행되면 [http://localhost:3000](http://localhost:3000)으로 접속하여 게임을 플레이할 수 있습니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. 빌드 및 배포
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+프로덕션 환경 배포를 위한 빌드 파일을 생성합니다.
 
-To learn more about Next.js, take a look at the following resources:
+## 🎮 게임 플레이 방법
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1.  **시작**: 게임 페이지에 접속하면 여러 개의 공이 상단에서 중력에 의해 낙하하기 시작합니다.
+2.  **진행**: 공들은 캔버스에 무작위로 배치된 장애물들과 충돌하며 경로가 변경됩니다. 각 장애물은 고유한 기울기, 회전 속도, 탄성을 가지고 있습니다.
+3.  **목표**: 가장 먼저 캔버스 하단에 도달하는 공이 승리합니다.
+4.  **챌린지 모드**: (구현 예정 또는 추가 기능에 대한 설명)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 💡 학습 및 도전
 
-## Deploy on Vercel
+이 프로젝트를 통해 다음과 같은 기술적 경험을 쌓고 도전 과제를 해결했습니다.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Canvas API를 활용한 2D 그래픽 렌더링**: Canvas API의 기본적인 도형 그리기부터 복잡한 애니메이션 처리까지 심도 있게 다루며 2D 그래픽스 구현 능력을 향상시켰습니다.
+- **고성능 물리 엔진 구현**: 중력, 마찰, 충돌 감지 및 응답(Collision Detection and Response) 로직을 직접 구현하며 물리 시뮬레이션의 원리를 이해하고 최적화하는 경험을 했습니다. 특히 공-장애물 충돌 시 회전하는 장애물의 운동량을 공에 전달하는 로직은 기하학적 계산과 벡터 연산에 대한 깊은 이해를 요구했습니다.
+- **React Hooks를 이용한 게임 로직 분리**: `useGamePhysics`와 같은 커스텀 훅을 사용하여 게임의 물리 로직과 React 컴포넌트의 렌더링 로직을 효과적으로 분리했습니다. 이를 통해 코드의 재사용성과 유지보수성을 높였습니다.
+- **Next.js 15 App Router 환경에서의 개발**: 최신 Next.js 버전에 도입된 App Router 환경에서 클라이언트 및 서버 컴포넌트의 활용, 데이터 페칭 방식 등을 학습하고 적용했습니다.
+- **모듈화 및 확장성**: `lib/gameUtils.ts`와 같이 게임 관련 유틸리티 함수들을 분리하여 코드의 가독성을 높이고, 향후 새로운 장애물 유형이나 게임 모드를 쉽게 추가할 수 있도록 모듈화된 구조를 구축했습니다.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+이 프로젝트는 단순히 주어진 기능을 구현하는 것을 넘어, 물리 시뮬레이션의 복잡성을 이해하고 실제 웹 환경에서 이를 효율적으로 구현하는 귀중한 경험이 되었습니다.
